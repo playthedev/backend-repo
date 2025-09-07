@@ -1,0 +1,10 @@
+module.exports = Object.freeze({
+    ADMIN: 'ADMIN',
+    USER: 'USER',
+    INDIVIDUAL: 'INDIVIDUAL',
+    ORGANIZATION: 'ORGANIZATION',
+    MEDIACONSUMER: 'MEDIACONSUMER',
+    SUBADMIN: 'SUBADMIN',
+    MEMBER: 'MEMBER',
+
+})

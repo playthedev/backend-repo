@@ -1,0 +1,38 @@
+{
+  "port": 2020,
+  "hostAddress": "172.16.2.35:2020",
+  "webSocketUrl": "ws://nodepune-experienced.mobiloitte.io:2060",
+  "databaseHost": "localhost",
+  "databasePort": "27017",
+  "databaseName": "experienced-fullstack-23074123-node-v1",
+  "jwtsecret": "nodejwt",
+  "jwtresetsecret": "nodejwt",
+  "nodemailer": {
+    "service": "gmail",
+    "email": "mobiloitte.node@gmail.com",
+    "password": "wdbakhorlxmmqrhg"
+  },
+  "cloudinary": {
+    "cloud_name": "nandkishor",
+    "api_key": "612124414379677",
+    "api_secret": "D05SkrX594t-zv2IbwUh9pQxBOM"
+  },
+  "jwtOptions": {
+    "expiresIn": "24h"
+  },
+  "swaggerDefinition": {
+    "info": {
+      "title": "experienced-fullstack-23074123-node",
+      "version": "2.0",
+      "description": "experienced-fullstack-23074123-node"
+    },
+    "basePath": "/api/v1",
+    "securityDefinitions": {
+      "tokenauth": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  }
+}

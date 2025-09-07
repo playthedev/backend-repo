@@ -1,0 +1,2250 @@
+definitions:
+  securitySchemes:
+    tokenauth:
+      type: basic
+      description: bearer auth
+      name: Authorization
+      in: header
+    demouser:
+      type: basic
+  #-------------------------------------------------------------------
+  #---------------------------ADMIN----------------------------------
+  #-------------------------------------------------------------------
+
+  adhaarOtpVerify:
+    required:
+      - client_id
+      - otp
+    properties:
+      client_id:
+        type: string
+      otp:
+        type: string
+    example:
+      client_id: lungisa@mailinator.com
+      otp: Mobiloitte@1
+
+  userSignUp:
+    required:
+      - firstName
+      - lastName
+      - userName
+      - email
+      - mobileNumber
+      - levelOfExperience
+      - password
+      - country
+      - state
+      - city
+      - address
+      - dateOfBirth
+      - gender #
+      # - nationalID
+      # - taxPin
+      # - goodConductCart
+      # - recommendation
+      # - professionalTraining
+      # - experience
+      # - serviceType
+      # - skills
+      # - subscribePlan
+      # - higherEducationalInstitution
+      # - educationLevel
+      - userType
+      # - organizationName
+      # - postalCode
+      # - descriptionOrganization
+      # - officialEmailId
+      # - officialPhoneNo
+      - associatedMemberDetails
+    properties:
+      firstName:
+        type: string
+      lastName:
+        type: projectCreate
+      userName:
+        type: string
+      email:
+        type: string
+      mobileNumber:
+        type: string
+      password:
+        type: string
+      country:
+        type: string
+      state:
+        type: string
+      city:
+        type: string
+      address:
+        type: string
+      dateOfBirth:
+        type: string
+      invitationCode:
+        type: string
+      userType:
+        type: string
+      levelOfExperience:
+        type: string
+      # higherEducationalInstitution:
+      #   type: string
+      # educationLevel:
+      #   type: string
+      gender:
+        type: string
+      # professionalTraining:
+      #   type: array
+      #   items:
+      #    $ref: '#/definitions/professional'
+      # nationalID:
+      #   type: array
+      #   items:
+      #    $ref: '#/definitions/national'
+      # taxPin:
+      #   type: array
+      #   items:
+      #    $ref: '#/definitions/taxPin'
+      # goodConductCart:
+      #   type: array
+      #   items:
+      #    $ref: '#/definitions/goodConduct'
+      # recommendation:
+      #   type: array
+      #   items:
+      #    $ref: '#/definitions/recommendation'
+      # experience:
+      #   type: array
+      #   items:
+      #    $ref: '#/definitions/experi'
+      skills:
+        type: string
+      # serviceType:
+      #   type: string
+      subscribePlan:
+        type: string
+      organizationName:
+        type: string
+      organizationLogo:
+        type: string
+      postalCode:
+        type: string
+      descriptionOrganization:
+        type: string
+      descriptionOrganizationMedia:
+        type: string
+      physicalAddress:
+        type: string
+      describeExperience:
+        type: string
+      officialEmailId:
+        type: string
+      officialPhoneNo:
+        type: string
+        associatedMemberDetails:
+          type: array
+          items:
+            $ref: "#/definitions/associate"
+    example:
+      firstName: "Aniket"
+      lastName: "Sonawane"
+      userName: "aniket123"
+      email: "aniket.sonawane@indicchain.com"
+      mobileNumber: "1234567890"
+      password: "Mobiloitte@1"
+      country: "India"
+      state: "Maharashtra"
+      city: "Pune"
+      address: "Pune"
+      dateOfBirth: "23/09/1999"
+      gender: "male"
+      invitationCode: "123456"
+      userType: "INDIVIDUAL"
+      levelOfExperience: "InterMediate"
+      associatedMemberDetails:
+        fullName: "Aniket"
+        emailId: "aniket.sonawane@indicchain.com"
+        mobileNumber: "1234567890"
+        permissions:
+          createEditMedia: false
+          studioTools: false
+          trainerTools: false
+          distributeMedia: false
+          multiUserFunction: false
+
+      subscribePlan: "65aa246d748f2a5bd7ae99bf"
+      skills: "Java"
+      organizationName: "Mobiloitte"
+      organizationLogo: "mediaUrl"
+      physicalAddress: "Pune"
+      describeExperience: ""
+      postalCode: "411014"
+      descriptionOrganization: "BlockChain Company"
+      descriptionOrganizationMedia: "mediaUrl"
+      officialEmailId: "indicchain12@mobiloitte.com"
+      officialPhoneNo: "1234567890"
+
+  addMember:
+    required:
+      - addMember
+    properties:
+      addMember:
+        type: array
+        items:
+          $ref: "#/definitions/member"
+    example:
+      addMember:
+        email: "hello@mailinator.com"
+        fullName: "Aniket"
+        mobileNumber: "1234567890"
+        countryCode: "+91"
+        permissions:
+          createEditMedia: false
+          studioTools: false
+          trainerTools: false
+          distributeMedia: false
+          multiUserFunction: false
+
+  permission:
+    properties:
+      createEditMedia:
+        type: boolean
+      studioTools:
+        type: boolean
+      trainerTools:
+        type: boolean
+      distributeMedia:
+        type: boolean
+      multiUserFunction:
+        type: boolean
+
+  updateMember:
+    required:
+      - _id
+      - email
+      - fullName
+      - mobileNumber
+      - permissions
+    properties:
+      _id:
+        type: string
+      email:
+        type: string
+      fullName:
+        type: string
+      mobileNumber:
+        type: string
+      permissions:
+        type: array
+        items:
+          $ref: "#/definitions/permission"
+    example:
+      _id: "65aa246d748f2a5bd7ae99bf"
+      email: ""
+      fullName: "Aniket"
+      mobileNumber: "1234567890"
+      permissions:
+        createEditMedia: false
+        studioTool: false
+        trainerTool: false
+        distributeMedia: false
+        multiUserFunction: false
+
+  verifyOTPAdmin:
+    required:
+      - email
+      - otp
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+
+  professional:
+    properties:
+      courseName:
+        type: string
+      courseUrl:
+        type: string
+
+  experi:
+    properties:
+      experienceUrl:
+        type: string
+      experienceDescribtion:
+        type: string
+
+  associate:
+    properties:
+      fullName:
+        type: string
+      emailId:
+        type: string
+      mobileNumber:
+        type: string
+      permissions:
+        type: array
+        items:
+          $ref: "#/definitions/permission"
+
+  member:
+    properties:
+      email:
+        type: string
+      fullName:
+        type: string
+      mobileNumber:
+        type: string
+      countryCode:
+        type: string
+      permissions:
+        type: array
+        items:
+          $ref: "#/definitions/permission"
+
+  updateStep2:
+    required:
+      - nationalID
+      - taxPin
+      - goodConductCart
+      - recommendation
+    properties:
+      nationalID:
+        type: array
+        items:
+          $ref: "#/definitions/national"
+      taxPin:
+        type: array
+        items:
+          $ref: "#/definitions/taxPin"
+      goodConductCart:
+        type: array
+        items:
+          $ref: "#/definitions/goodConduct"
+      recommendation:
+        type: array
+        items:
+          $ref: "#/definitions/recommendation"
+    example:
+      nationalID:
+        nationalIdName: "adhaarCard"
+        nationalIdURL: "www.uidaai.com"
+      taxPin:
+        taxPinNo: "123456"
+        taxPinURL: "www.taxPinURL.com"
+      goodConductCart:
+        goodConductCartNo: "GD123456"
+        goodConductCartURL: "www.goodConductCartURL.com"
+      recommendation:
+        recommendationLetter: "Hello This is my recomandation letter"
+        recommendationLetterUrl: "www.recommendationLetterUrl.com"
+
+  national:
+    properties:
+      nationalIdName:
+        type: string
+      nationalIdURL:
+        type: string
+
+  taxPin:
+    properties:
+      taxPinNo:
+        type: string
+      taxPinURL:
+        type: string
+
+  goodConduct:
+    properties:
+      goodConductCartNo:
+        type: string
+      goodConductCartURL:
+        type: string
+
+  recommendation:
+    properties:
+      recommendationLetter:
+        type: string
+      recommendationLetterUrl:
+        type: string
+
+  updateStep3:
+    required:
+      - higherEducationalInstitution
+      - educationLevel
+      - skills
+      - serviceType
+      - subscribePlan
+    properties:
+      higherEducationalInstitution:
+        type: string
+      educationLevel:
+        type: string
+      professionalTraining:
+        type: array
+        items:
+          $ref: "#/definitions/professional"
+      experience:
+        type: array
+        items:
+          $ref: "#/definitions/experi"
+      skills:
+        type: string
+      serviceType:
+        type: string
+      subscribePlan:
+        type: string
+    example:
+      higherEducationalInstitution: "MIT"
+      educationLevel: "Graduate"
+      professionalTraining:
+        courseName: "Java"
+        courseUrl: "www.java.com"
+      experience:
+        experienceUrl: "www.experience.com"
+        experienceDescribtion: "Hello this is my experience"
+      skills: "Java"
+      serviceType: "Service"
+      subscribePlan: "Basic"
+
+  addAdvertisement:
+    required:
+      - userId
+      - advertisementName
+      - advertisementDescription
+      - advertisementType
+      - advertisementMedia
+      - startDuration
+      - endDuration
+    properties:
+      userId:
+        type: string
+      advertisementName:
+        type: string
+      advertisementDescription:
+        type: string
+      advertisementType:
+        type: array
+        items:
+          type: string
+      advertisementMedia:
+        type: string
+      advertisementUrl:
+        type: string
+      advertisementBudgetMonthly:
+        type: string
+      advertisementAttachDoc:
+        type: string
+      startDuration:
+        type: string
+      endDuration:
+        type: string
+    example:
+      userId: "65aa246d748f2a5bd7ae99bf"
+      advertisementName: "Advertisement"
+      advertisementDescription: "Hello this is my advertisement"
+      advertisementType: 
+      - "TOPLEADERBOARD"
+      - "SLIDEBANNER"
+      - "SLIDESMALL"
+      advertisementMedia: "www.advertisementMedia.com"
+      advertisementUrl: "www.advertisementUrl.com"
+      advertisementBudgetMonthly: "1000"
+      advertisementAttachDoc: "www.advertisementAttachDoc.com"
+      startDuration: "01/01/2024"
+      endDuration: "01/02/2024"
+
+  editAdvertisement:
+    required:
+      - advertisementId
+    properties:
+      advertisementId:
+        type: string
+      advertisementName:
+        type: string
+      advertisementDescription:
+        type: string
+      advertisementType:
+        type: array
+        items:
+          type: string
+      advertisementMedia:
+        type: string
+      advertisementUrl:
+        type: string
+      advertisementBudgetMonthly:
+        type: string
+      advertisementAttachDoc:
+        type: string
+      startDuration:
+        type: string
+      endDuration:
+        type: string
+    example:
+      advertisementId: "65aa246d748f2a5bd7ae99bf"
+      advertisementName: "Advertisement"
+      advertisementDescription: "Hello this is my advertisement"
+      advertisementType: 
+      - "TOPLEADERBOARD"
+      - "SLIDEBANNER"
+      - "SLIDESMALL"
+      advertisementMedia: "www.advertisementMedia.com"
+      advertisementUrl: "www.advertisementUrl.com"
+      advertisementBudgetMonthly: "1000"
+      advertisementAttachDoc: "www.advertisementAttachDoc.com"
+      startDuration: "01/01/2024"
+      endDuration: "01/02/2024"
+
+  adminLogin:
+    required:
+      - email
+      - password
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      webToken:
+        type: string
+    example:
+      email: "nandkishor.desai@indicchain.com"
+      password: "Mobiloitte@1"
+      webToken: "eyJhbGciOiJSUzI1NiIsInR5cCI6Ikp..."
+
+  verifyOTP:
+    required:
+      - email
+      - otp
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+
+  resendOTP:
+    required:
+      - email
+    properties:
+      email:
+        type: string
+
+  forgotPassword:
+    required:
+      - email
+    properties:
+      email:
+        type: string
+
+  resetPassword:
+    required:
+      - email
+      - newPassword
+    properties:
+      email:
+        type: string
+      newPassword:
+        type: string
+
+  userLogin:
+    required:
+      - email
+      - password
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      deviceToken:
+        type: string
+      deviceType:
+        type: string
+      webToken:
+        type: string
+    example:
+      email: "aniket.sonawane@indicchain.com"
+      password: "Mobiloitte@1"
+      deviceToken: "1234567890"
+      deviceType: "android"
+      webToken: "123456788"
+  
+  addWallet:
+    required:
+      - userId
+      - amount
+    properties:
+      userID:
+        type: string
+      amount:
+        type: number
+    example:
+      userId: "65fbc93f17b58600f17f09a4"
+      amount: "1000"
+      
+  projectCreate:
+    required:
+      - projectName
+      - projectDescription
+      - targetAudience
+      - timeline
+      - deadLine
+    properties:
+      projectName:
+        type: string
+      projectDescription:
+        type: string
+      targetAudience:
+        type: string
+      timeline:
+        type: object
+        properties:
+          from:
+            type: date
+          to:
+            type: date
+      deadLine:
+        type: date
+
+  editProject:
+    properties:
+      projectId:
+        type: string
+      projectName:
+        type: string
+      projectDescription:
+        type: string
+      targetAudience:
+        type: string
+      timeline:
+        type: object
+        properties:
+          from:
+            type: date
+          to:
+            type: date
+      deadLine:
+        type: date
+    example:
+      projectName: "Project"
+      projectDescription: "Hello this is my project"
+      targetAudience: "Target audience"
+      timeline:
+        from: "2024-01-01"
+        to: "2024-02-01"
+      deadLine: "2024-03-01"
+
+  loginAdmin:
+    required:
+      - email
+      - password
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+
+  connectWallet:
+    required:
+      - walletAddress
+    properties:
+      walletAddress:
+        type: string
+
+  updateProfile:
+    properties:
+      firstName:
+        type: string
+      lastName:
+        type: string
+      email:
+        type: string
+      mobileNumber:
+        type: string
+      address:
+        type: string
+      profilePic:
+        type: string
+      accountHolderName:
+        type: string
+      bankName:
+        type: string
+      accountNumber:
+        type: string
+      accountType:
+        type: string
+      accountIFSC:
+        type: string
+
+  uploadImage:
+    properties:
+      imageUpload:
+        type: string
+
+  updateAdminProfile:
+    properties:
+      name:
+        type: string
+      email:
+        type: string
+
+  changePassword:
+    required:
+      - oldPassword
+      - newPassword
+    properties:
+      oldPassword:
+        type: string
+      newPassword:
+        type: string
+      confirmPassword:
+        type: string
+  addExperts:
+    required:
+      - email
+      - password
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      firstName:
+        type: string
+      surName:
+        type: string
+      countryCode:
+        type: string
+      mobileNumber:
+        type: string
+      expertType:
+        type: string
+      companyRegistrationNo:
+        type: string
+      address:
+        type: string
+      nrcNumber:
+        type: string
+      companyName:
+        type: string
+      feeAmount:
+        type: number
+      trade:
+        type: array
+        items:
+          type: string
+      commission:
+        type: string
+      userName:
+        type: string
+      confirmPassword:
+        type: string
+      verificationDocs: type:string
+      status1: type:string
+
+  preferences:
+    properties:
+      functions:
+        type: object
+        properties:
+          createEditMedia:
+            type: boolean
+            default: false
+          studioTools:
+            type: boolean
+            default: false
+          trainerTools:
+            type: boolean
+            default: false
+          distributeMedia:
+            type: boolean
+            default: false
+          multiUserFunction:
+            type: boolean
+            default: false
+          monthlyPlan:
+            type: boolean
+            default: false
+          annualPlan:
+            type: boolean
+            default: false
+      selfService:
+        type: boolean
+        default: false
+      totalAmount:
+        type: number
+        default: 0
+      managed:
+        type: boolean
+        default: false
+      paymentId:
+        type: string
+
+  editProfile:
+    properties:
+      firstName:
+        type: string
+      userName:
+        type: string
+      mobileNumber:
+        type: string
+      email:
+        type: string
+      countryCode:
+        type: string
+      address:
+        type: string
+      dateOfBirth:
+        type: string
+      profilePic:
+        type: string
+
+  addSubAdmin:
+    required:
+      - name
+      - userName
+      - email
+      - mobileNumber
+      - password
+      - confirmPassword
+    properties:
+      name:
+        type: string
+      userName:
+        type: string
+      email:
+        type: string
+      mobileNumber:
+        type: string
+      password:
+        type: string
+      confirmPassword:
+        type: string
+      countryCode:
+        type: string
+      dateOfBirth:
+        type: string
+      address:
+        type: string
+      permission:
+        type: object
+        properties:
+          clientsManagement:
+            type: array
+            items:
+              type: string
+          expertsManagement:
+            type: array
+            items:
+              type: string
+          deliveryManagement:
+            type: array
+            items:
+              type: string
+          inventoryManagement:
+            type: array
+            items:
+              type: string
+          serviceManagement:
+            type: array
+            items:
+              type: string
+          advertManagement:
+            type: array
+            items:
+              type: string
+          jobManagement:
+            type: array
+            items:
+              type: string
+          materialOrderManagement:
+            type: array
+            items:
+              type: string
+          earnings:
+            type: array
+            items:
+              type: string
+          categoriesManagement:
+            type: array
+            items:
+              type: string
+          couponsManagement:
+            type: array
+            items:
+              type: string
+          pushNotification:
+            type: array
+            items:
+              type: string
+  serviceProvider:
+    required:
+      - firstName
+      - lastName
+      - email
+      - mobileNumber
+      - serviceFree
+      - address
+    properties:
+      firstName:
+        type: string
+      lastName:
+        type: string
+      email:
+        type: string
+      mobileNumber:
+        type: string
+      serviceFree:
+        type: string
+      address:
+        type: string
+  updateserviceProvider:
+    properties:
+      firstName:
+        type: string
+      lastName:
+        type: string
+      email:
+        type: string
+      mobileNumber:
+        type: string
+      serviceFree:
+        type: string
+      address:
+        type: string
+      profilePic:
+        type: string
+
+  addCategory:
+    required:
+      - categoryName
+      - categoryType
+    properties:
+      categoryName:
+        type: string
+      categoryType:
+        type: string
+      categoryImage:
+        type: string
+      status:
+        type: string
+      metaKeyword:
+        type: array
+        items:
+          type: string
+
+  editCategory:
+    required:
+      - _id
+      - categoryName
+      - categoryType
+    properties:
+      _id:
+        type: string
+      categoryName:
+        type: string
+      categoryType:
+        type: string
+      categoryImage:
+        type: string
+      metaKeyword:
+        type: array
+        items:
+          type: string
+  editPermission:
+    properties:
+      permission:
+        type: object
+        properties:
+          clientsManagement:
+            type: array
+            items:
+              type: string
+          expertsManagement:
+            type: array
+            items:
+              type: string
+          deliveryManagement:
+            type: array
+            items:
+              type: string
+          inventoryManagement:
+            type: array
+            items:
+              type: string
+          serviceManagement:
+            type: array
+            items:
+              type: string
+          advertManagement:
+            type: array
+            items:
+              type: string
+          jobManagement:
+            type: array
+            items:
+              type: string
+          materialOrderManagement:
+            type: array
+            items:
+              type: string
+          earnings:
+            type: array
+            items:
+              type: string
+          categoriesManagement:
+            type: array
+            items:
+              type: string
+          couponsManagement:
+            type: array
+            items:
+              type: string
+          pushNotification:
+            type: array
+            items:
+              type: string
+  addService:
+    required:
+      - categoryId
+      - price
+    properties:
+      categoryId:
+        type: string
+      unit:
+        type: string
+      description:
+        type: string
+      price:
+        type: string
+      status1:
+        type: string
+      serviceImage:
+        type: string
+      metaKeyword:
+        type: array
+        items:
+          type: string
+
+  editService:
+    required:
+      - _id
+    properties:
+      _id:
+        type: string
+      categoryId:
+        type: string
+      unit:
+        type: string
+      description:
+        type: string
+      price:
+        type: string
+      status1:
+        type: string
+      serviceImage:
+        type: string
+      metaKeyword:
+        type: array
+        items:
+          type: string
+
+  addProduct:
+    required:
+      - categoryId
+      - item
+      - brand
+      - size
+      - color
+      - unit
+      - stock
+      - reorderLevel
+      - price
+      - image
+      - status1
+    properties:
+      categoryId:
+        type: string
+      item:
+        type: string
+      brand:
+        type: string
+      size:
+        type: string
+      color:
+        type: string
+      unit:
+        type: number
+      stock:
+        type: number
+      reorderLevel:
+        type: number
+      price:
+        type: number
+      status1:
+        type: string
+      image:
+        type: string
+      metaKeyword:
+        type: array
+        items:
+          type: string
+
+  addBanner:
+    required:
+      - bannerName
+      - bannerImage
+    properties:
+      bannerName:
+        type: string
+      bannerImage:
+        type: string
+
+  deleteAgent:
+    required:
+      - agentId
+    properties:
+      agentId:
+        type: array
+        items:
+          type: string
+  deleteProduct:
+    required:
+      - productId
+    properties:
+      productId:
+        type: array
+        items:
+          type: string
+
+  addMenu:
+    required:
+      - menuName
+      - menuId
+    properties:
+      menuName:
+        type: string
+      menuId:
+        type: string
+      options:
+        type: array
+        items:
+          type: string
+
+  updateMenu:
+    properties:
+      menuName:
+        type: string
+      menuId:
+        type: string
+      options:
+        type: array
+        items:
+          type: string
+
+  buyMaterial:
+    required:
+      - productId
+      - quantity
+    properties:
+      product:
+        type: array
+        items:
+          type: object
+          properties:
+            productId:
+              type: string
+            quantity:
+              type: string
+
+  buyMaterialV2:
+    required:
+      - productId
+      - quantity
+      - vehicleId
+      - areaId
+    properties:
+      vehicleId:
+        type: string
+      areaId:
+        type: string
+      product:
+        type: array
+        items:
+          type: object
+          properties:
+            productId:
+              type: string
+            quantity:
+              type: string
+
+  deleteCategory:
+    required:
+      - categoryId
+    properties:
+      categoryId:
+        type: array
+        items:
+          type: string
+  deleteUser:
+    required:
+      - userId
+    properties:
+      userId:
+        type: array
+        items:
+          type: string
+  deleteAdvertiesment:
+    required:
+      - advertiesmentId
+    properties:
+      advertiesmentId:
+        type: array
+        items:
+          type: string
+
+  editAdvertiesment:
+    required:
+      - _id
+      - runtime
+      - description
+      - advertiesmentImage
+    properties:
+      _id:
+        type: string
+      runtime:
+        type: string
+      description:
+        type: string
+      advertiesmentImage:
+        type: string
+
+  editClient:
+    properties:
+      firstName:
+        type: string
+      surName:
+        type: string
+      mobileNumber:
+        type: string
+      email:
+        type: string
+      dateOfBirth:
+        type: string
+      countryCode:
+        type: string
+      status1:
+        type: string
+
+  addOrder:
+    required:
+      - prdouctId
+      - addressId
+      - quantity
+      - paymentMethod
+    properties:
+      prdouctId:
+        type: array
+      addressId:
+        type: string
+      quantity:
+        type: number
+      paymentMethod:
+        type: string
+    example:
+      prdouctId: ["123", "122"]
+      addressId: "123"
+      quantity: 2
+      paymentMethod: "credit_card"
+
+  deleteMetarial:
+    required:
+      - metarialId
+    properties:
+      metarialId:
+        type: array
+        items:
+          type: string
+
+  editCartItem:
+    properties:
+      quantity:
+        type: string
+      location:
+        type: object
+        properties:
+          type:
+            type: string
+          coordinates:
+            type: array
+            items:
+              type: integer
+
+  editUserProfile:
+    properties:
+      firstName:
+        type: string
+      surName:
+        type: string
+      countryCode:
+        type: string
+      mobileNumber:
+        type: string
+      email:
+        type: string
+      address:
+        type: string
+      dateOfBirth:
+        type: string
+
+  sendMailId:
+    required:
+      - userId
+    properties:
+      userId:
+        type: array
+        items:
+          type: string
+
+  generateOrder:
+    required:
+      - location
+      - area
+    properties:
+      area:
+        type: string
+      location:
+        type: object
+        properties:
+          type:
+            type: string
+          coordinates:
+            type: array
+            items:
+              type: number
+
+  addRating:
+    required:
+      - rating
+      - review
+    properties:
+      rating:
+        type: integer
+      review:
+        type: string
+
+  userSubscribe:
+    required:
+      - email
+    properties:
+      email:
+        type: string
+
+  addFAQ:
+    required:
+      - question
+      - answer
+    properties:
+      question:
+        type: string
+      answer:
+        type: string
+
+  editFAQ:
+    required:
+      - _id
+      - question
+      - answer
+    properties:
+      _id:
+        type: string
+      question:
+        type: string
+      answer:
+        type: string
+  addStaticContent:
+    required:
+      - type
+      - title
+      - description
+      - img
+    properties:
+      type:
+        type: string
+      title:
+        type: string
+      description:
+        type: string
+      img:
+        type: string
+
+  teamData:
+    required:
+      - name
+      - type
+      - description
+      - img
+      - facebookURL
+      - linkedInURL
+      - twitterURL
+    properties:
+      name:
+        type: string
+      type:
+        type: string
+      description:
+        type: string
+      img:
+        type: string
+      facebookURL:
+        type: string
+      linkedInURL:
+        type: string
+      twitterURL:
+        type: string
+  editTeamData:
+    properties:
+      name:
+        type: string
+      type:
+        type: string
+      description:
+        type: string
+      img:
+        type: string
+      facebookURL:
+        type: string
+      linkedInURL:
+        type: string
+      twitterURL:
+        type: string
+  editStaticContent:
+    required:
+      - _id
+    properties:
+      _id:
+        type: string
+      title:
+        type: string
+      type:
+        type: string
+      description:
+        type: string
+      img:
+        type: string
+
+  deleteStaticContent:
+    required:
+      - _id
+    properties:
+      _id:
+        type: string
+  editProduct:
+    required:
+      - categoryId
+      - _id
+    properties:
+      _id:
+        type: string
+      categoryId:
+        type: string
+      item:
+        type: string
+      brand:
+        type: string
+      size:
+        type: string
+      color:
+        type: string
+      unit:
+        type: number
+      stock:
+        type: number
+      reorderLevel:
+        type: number
+      price:
+        type: number
+      status1:
+        type: string
+      image:
+        type: string
+      metaKeyword:
+        type: array
+        items:
+          type: string
+
+  addDiscount:
+    required:
+      - name
+      - amount
+      - startDate
+      - endDate
+      - disCountType
+    properties:
+      name:
+        type: string
+      amount:
+        type: string
+      startDate:
+        type: string
+      endDate:
+        type: string
+      disCountType:
+        type: string
+      status1:
+        type: string
+      serviceId:
+        type: array
+        items:
+          type: string
+      materialId:
+        type: array
+        items:
+          type: string
+  deleteDiscount:
+    required:
+      - discountId
+    properties:
+      discountId:
+        type: array
+        items:
+          type: string
+
+  deleteManyCoupon:
+    required:
+      - couponId
+    properties:
+      couponId:
+        type: array
+        items:
+          type: string
+
+  deleteExpert:
+    required:
+      - expertId
+    properties:
+      expertId:
+        type: array
+        items:
+          type: string
+  deleteAllNotification:
+    required:
+      - notificationId
+    properties:
+      notificationId:
+        type: array
+        items:
+          type: string
+  assignOrderServiceToExperts:
+    properties:
+      expertId:
+        type: string
+      orderId:
+        type: string
+      serviceId:
+        type: array
+        items:
+          type: string
+
+  addVehicle:
+    required:
+      - vehicleType
+      - baseRate
+      - vehicleImage
+      - capacity
+    properties:
+      vehicleType:
+        type: string
+      capacity:
+        type: string
+      baseRate:
+        type: string
+      vehicleImage:
+        type: string
+
+  editVehicle:
+    required:
+      - _id
+      - vehicleType
+      - baseRate
+      - vehicleImage
+    properties:
+      _id:
+        type: string
+      vehicleType:
+        type: string
+      capacity:
+        type: string
+      baseRate:
+        type: string
+      vehicleImage:
+        type: string
+  assignOrderDeliveryAgent:
+    properties:
+      deliveryAgentId:
+        type: string
+      orderId:
+        type: string
+
+  addCurrency:
+    required:
+      - currencySymbol
+    properties:
+      currencySymbol:
+        type: string
+
+  updateCurrency:
+    required:
+      - _id
+    properties:
+      _id:
+        type: string
+      currencySymbol:
+        type: string
+
+  viewCurrency:
+    required:
+      - currencySymbol
+    properties:
+      currencySymbol:
+        type: string
+
+  deleteBanner:
+    required:
+      - bannerId
+    properties:
+      bannerId:
+        type: array
+        items:
+          type: string
+  deleteReview:
+    required:
+      - reviewId
+    properties:
+      reviewId:
+        type: array
+        items:
+          type: string
+  deleteManyVehicle:
+    required:
+      - vehicleId
+    properties:
+      vehicleId:
+        type: array
+        items:
+          type: string
+  homeScreenUpdate:
+    required:
+      - homeId
+    properties:
+      homeId:
+      type: string
+    homeScreenImage:
+      type: array
+      items:
+        type: string
+  deleteAllService:
+    required:
+      - serviceId
+    properties:
+      serviceId:
+        type: array
+        items:
+          type: string
+
+  editBanner:
+    required:
+      - _id
+    properties:
+      _id:
+        type: string
+      bannerName:
+        type: string
+      bannerImage:
+        type: array
+        items:
+          type: string
+  deleteRating:
+    required:
+      - ratingId
+    properties:
+      ratingId:
+        type: array
+        items:
+          type: string
+  deleteJob:
+    required:
+      - serviceId
+    properties:
+      serviceId:
+        type: array
+        items:
+          type: string
+  editOrderProduct:
+    required:
+      - order_Id
+      - productId
+    properties:
+      order_Id:
+        type: string
+      quantity:
+        type: string
+      area:
+        type: string
+      total:
+        type: string
+      deliveryVehicle:
+        type: string
+      deliveryFee:
+        type: string
+      location:
+        type: object
+        properties:
+          type:
+            type: string
+          coordinates:
+            type: array
+            items:
+              type: integer
+      productId:
+        type: array
+        items:
+          type: object
+          properties:
+            productDetails:
+              type: string
+            quantity:
+              type: integer
+  addCoupon:
+    required:
+      - name
+      - amount
+      - startDate
+      - endDate
+      - disCountType
+    properties:
+      name:
+        type: string
+      amount:
+        type: string
+      startDate:
+        type: string
+      endDate:
+        type: string
+      couponCode:
+        type: string
+      status1:
+        type: string
+      disCountType:
+        type: string
+      serviceId:
+        type: array
+        items:
+          type: string
+      materialId:
+        type: array
+        items:
+          type: string
+  editCoupon:
+    required:
+      - name
+      - amount
+      - startDate
+      - endDate
+      - disCountType
+      - couponId
+    properties:
+      couponId:
+        type: string
+      name:
+        type: string
+      amount:
+        type: string
+      startDate:
+        type: string
+      endDate:
+        type: string
+      couponCode:
+        type: string
+      disCountType:
+        type: string
+      status1:
+        type: string
+      serviceId:
+        type: array
+        items:
+          type: string
+      materialId:
+        type: array
+        items:
+          type: string
+  addServiceArea:
+    properties:
+      indexes:
+        type: number
+      area:
+        type: string
+      openTime:
+        type: string
+      endTime:
+        type: string
+      location:
+        type: object
+        properties:
+          type:
+            type: string
+          coordinates:
+            type: array
+            items:
+              type: integer
+
+  deleteManyServiceArea:
+    required:
+      - serviceAreaId
+    properties:
+      serviceAreaId:
+        type: array
+        items:
+          type: string
+
+  editServiceArea:
+    properties:
+      serviceAreaId:
+        type: string
+      indexes:
+        type: number
+      area:
+        type: string
+      openTime:
+        type: string
+      endTime:
+        type: string
+      location:
+        type: object
+        properties:
+          type:
+            type: string
+          coordinates:
+            type: array
+            items:
+              type: integer
+
+  applyCoupon:
+    properties:
+      couponCode:
+        type: array
+        items:
+          type: string
+
+  updateOrderRewardCoupon:
+    required:
+      - total
+    properties:
+      total:
+        type: number
+      reward:
+        type: number
+      couponCode:
+        type: array
+        items:
+          type: string
+      couponCodeAmount:
+        type: number
+
+  checkOut:
+    required:
+      - mobileNumber
+      - total
+    properties:
+      mobileNumber:
+        type: number
+      total:
+        type: number
+      reward:
+        type: number
+      couponCode:
+        type: array
+        items:
+          type: string
+      couponCodeAmount:
+        type: number
+
+  editItems:
+    properties:
+      cartIds:
+        type: array
+        items:
+          type: object
+          properties:
+            _id:
+              type: string
+            quantity:
+              type: string
+
+  adduserManual:
+    required:
+      - title
+      - description
+    properties:
+      title:
+        type: string
+      description:
+        type: string
+
+  edituserManual:
+    required:
+      - _id
+      - title
+      - description
+      - url
+    properties:
+      _id:
+        type: string
+      title:
+        type: string
+      description:
+        type: string
+      url:
+        type: string
+
+  deleteuserManual:
+    required:
+      - _id
+    properties:
+      _id:
+        type: string
+
+  addFeedback:
+    required:
+      - noOfStar
+      - feedbackMessage
+    properties:
+      noOfStar:
+        type: string
+      feedbackMessage:
+        type: string
+
+  addRequsetHelp:
+    required:
+      - name
+      - email
+      - message
+    properties:
+      name:
+        type: string
+      email:
+        type: string
+      message:
+        type: string
+
+  bookServiceV2:
+    required:
+      - serviceId
+      - quantity
+      - areaId
+    properties:
+      areaId:
+        type: string
+      service:
+        type: array
+        items:
+          type: object
+          properties:
+            serviceId:
+              type: string
+            quantity:
+              type: string
+
+  editNotification:
+    properties:
+      receipient:
+        type: string
+      templateName:
+        type: string
+      emailSubject:
+        type: string
+      emailBody:
+        type: string
+      message:
+        type: string
+      autoNotifyType:
+        type: array
+        items:
+          type: string
+
+  deleteNotiy:
+    required:
+      - metarialId
+    properties:
+      notificationId:
+        type: array
+        items:
+          type: string
+
+  deleteFAQ:
+    properties:
+      _id:
+        type: string
+
+  blockUnblockBanner:
+    required:
+      - _id
+    properties:
+      _id:
+        type: string
+
+  createNewAdmin:
+    required:
+      - firstName
+      - lastName
+      - mobileNumber
+      - profilePic
+      - email
+      - subAdminPermission
+    properties:
+      firstName:
+        type: string
+      lastName:
+        type: string
+      mobileNumber:
+        type: string
+      profilePic:
+        type: string
+      email:
+        type: string
+      subAdminPermission:
+        type: array
+        items:
+          $ref: "#/definitions/subAdminPermiss"
+    example:
+      firstName: ""
+      lastName: ""
+      mobileNumber: ""
+      profilePic: ""
+      email: ""
+      subAdminPermission:
+        userManagement: false
+        jobManagement: false
+        advertisementManagement: false
+        projectManagement: false
+        transactionManagement: false
+        queryManagement: false
+        subAdminManagement: false
+        staticManagement: false
+
+  subAdminPermiss:
+    properties:
+      userManagement:
+        type: boolean
+      jobManagement:
+        type: boolean
+      advertisementManagement:
+        type: boolean
+      projectManagement:
+        type: boolean
+      transactionManagement:
+        type: boolean
+      queryManagement:
+        type: boolean
+      subAdminManagement:
+        type: boolean
+      staticManagement:
+        type: boolean
+
+  editSubAdmin:
+    required:
+      - _id
+      - firstName
+      - lastName
+      - mobileNumber
+      - email
+      - profilePic
+      - subAdminPermission
+    properties:
+      _id:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      mobileNumber:
+        type: string
+      email:
+        type: string
+      profilePic:
+        type: string
+      subAdminPermission:
+        type: array
+        items:
+          $ref: "#/definitions/subAdminPermiss"
+    example:
+      _id: ""
+      firstName: ""
+      lastName: ""
+      mobileNumber: ""
+      email: ""
+      profilePic: ""
+      subAdminPermission:
+        userManagement: false
+        jobManagement: false
+        advertisementManagement: false
+        projectManagement: false
+        transactionManagement: false
+        queryManagement: false
+        subAdminManagement: false
+        staticManagement: false
+
+  createServiceCategory:
+    required:
+      - serviceCategoryName
+      - serviceDescription
+      - serviceCategoryImage
+    properties:
+      serviceCategoryName:
+        type: string
+      serviceDescription:
+        type: string
+      serviceCategoryImage:
+        type: string
+    example:
+      serviceCategoryName: ""
+      serviceDescription: ""
+      serviceCategoryImage: ""
+
+  editServiceCategory:
+    required:
+      - serviceCategoryId
+      - serviceCategoryName
+      - serviceDescription
+      - serviceCategoryImage
+    properties:
+      serviceCategoryId:
+        type: string
+      serviceCategoryName:
+        type: string
+      serviceDescription:
+        type: string
+      serviceCategoryImage:
+        type: string
+    example:
+      serviceCategoryId: ""
+      serviceCategoryName: ""
+      serviceDescription: ""
+      serviceCategoryImage: ""
+
+  groupData:
+    required:
+      - groupName
+      - membersAdded
+    properties:
+      groupName:
+        type: string
+      groupImage:
+        type: string
+      membersAdded:
+        type: array
+        items:
+          type: string
+  groupUpdate:
+    properties:
+      groupName:
+        type: string
+      groupImage:
+        type: string
+      membersAdded:
+        type: array
+        items:
+          type: string
+
+  groupChat:
+    required:
+      - groupId
+      - message
+      - senderId
+    properties:
+      groupId:
+        type: string
+      senderId:
+        type: string
+      message:
+        type: string
+      thumbnail:
+        type: string
+      mediaType:
+        type: string
+        description: text/file/emoji
+
+  #STRIPE PAYMENT
+
+  checkout:
+    required:
+      - amount
+      - currency
+    properties:
+      planID:
+        type: string
+      milestoneId:
+        type: string
+      amount:
+        type: number
+      currency:
+        type: string
+
+  paymentIntent:
+    required:
+      - amount
+      - currency
+      - customer
+      - payment_method
+      - return_url
+    properties:
+      amount:
+        type: string
+      currency:
+        type: string
+      customer:
+        type: string
+      payment_method:
+        type: string
+      return_url:
+        type: string
+
+  paymentMethodCard:
+    required:
+      - card_number
+      - exp_month
+      - exp_year
+      - cvc
+    properties:
+      card_number:
+        type: string
+      exp_month:
+        type: number
+      exp_year:
+        type: number
+      cvc:
+        type: string
+
+  paymentSubscriptionPlan:
+    required:
+      - items
+    properties:
+      items:
+        type: array
+        items:
+          $ref: "#/definitions/items"
+
+  items:
+    required:
+      - price_data
+    properties:
+      price_data:
+        type: object
+        properties:
+          currency:
+            type: string
+          product:
+            type: string
+          unit_amount:
+            type: string
+          recurring:
+            type: object
+            properties:
+              interval:
+                type: string
+                enum: ["month"]
